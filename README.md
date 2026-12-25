@@ -15,6 +15,10 @@ Open-source-first, code-driven video production studio / Студия прогр
 | ReGENesis | Self-development / Саморазвитие |
 | GENtelligence | Business, voxel animation / Бизнес, кубическая анимация |
 
+## Shared visual identity / Общий визуальный стиль
+
+All six channels use original Minecraft-inspired voxel characters and environments, with distinct casts, palettes and sets. Все шесть каналов используют оригинальную кубическую 3D-анимацию в духе Minecraft. Общий движок, индивидуальные персонажи и декорации. Motion graphics complement the voxel world. No proprietary Minecraft assets without permission.
+
 ## Planned architecture / Архитектура
 
 - HyperFrames and Remotion: motion graphics, subject to license review.
