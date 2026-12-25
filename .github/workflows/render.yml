@@ -1,0 +1,33 @@
+name: NextGen preview
+on:
+  push:
+    paths:
+      - 'render/**'
+      - '.github/workflows/render.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg xvfb
+      - name: Render frames
+        run: |
+          mkdir -p frames
+          xvfb-run -a blender -b -t 4 --python-exit-code 1 --python render/nextgen.py
+      - name: Encode and validate
+        run: |
+          ffmpeg -y -framerate 60 -i frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart nextgen-preview.mp4
+          ffprobe -v error -show_streams -show_format nextgen-preview.mp4
+          test "$(find frames -name 'frame_*.png' | wc -l)" -eq 300
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextgen-preview
+          path: nextgen-preview.mp4
+          if-no-files-found: error
