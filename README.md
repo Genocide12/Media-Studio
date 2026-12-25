@@ -15,6 +15,14 @@ Open-source-first, code-driven video production studio / Студия прогр
 | ReGENesis | Self-development / Саморазвитие |
 | GENtelligence | Business, voxel animation / Бизнес, кубическая анимация |
 
+## Production priorities / Приоритеты производства
+
+1. NextGen
+2. GENtelligence
+3. LeGENd
+
+Remaining channels (LeGENdary, Genius, ReGENesis) follow; their relative order is not yet specified.
+
 ## Shared visual identity / Общий визуальный стиль
 
 All six channels use original Minecraft-inspired voxel characters and environments, with distinct casts, palettes and sets. Все шесть каналов используют оригинальную кубическую 3D-анимацию в духе Minecraft. Общий движок, индивидуальные персонажи и декорации. Motion graphics complement the voxel world. No proprietary Minecraft assets without permission.
@@ -36,4 +44,4 @@ Third-party skills, fonts, music and sound packs must not be committed until red
 
 ## First milestone / Первый этап
 
-Build and test an original five-second GENtelligence voxel animation preview before implementing the full episode pipeline.
+Build and test an original five-second NextGen voxel animation preview before implementing the full episode pipeline.
