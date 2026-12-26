@@ -2,7 +2,7 @@
 
 Open-source-first, code-driven video production studio / Студия программного производства видео.
 
-**Status / Статус:** initialization; rendering pipeline not yet implemented.
+**Status / Статус:** NextGen • «Я хотел всего одного кота» / Cat overflow. CPU renderer, 20 s at 60 fps.
 
 ## Channels / Каналы
 
@@ -42,6 +42,32 @@ Third-party skills, fonts, music and sound packs must not be committed until red
 
 Сторонние навыки, шрифты, музыка и звуки публикуются только после проверки прав на распространение. Не публиковать ключи доступа.
 
-## First milestone / Первый этап
+## NextGen · Cat overflow
 
-Build and test an original five-second NextGen voxel animation preview before implementing the full episode pipeline.
+A small 3D comedy about the difference between `while True` and `for i in range(3)`. The example assumes a game provides `spawn_cat()`. Camera, characters, city and lighting are procedural. The older Blender experiment remains in render/nextgen.py.
+
+Комедия о циклах в Python. В примере функция `spawn_cat()` создаёт одного кота в вымышленной игре. Сцена и персонажи рисуются программно. На обычном процессоре можно собрать весь ролик без Blender и видеокарты.
+
+### Render / Сборка
+
+Use a fresh checkout on Linux with Bash, g++ (C++17, OpenMP), FFmpeg with libx264 and ffprobe. Run from the repository root. Generated files with the same names are overwritten.
+
+```bash
+# 5 seconds · 540 × 960 · no titles or audio
+bash render/render.sh 540 300 nextgen-preview.mp4
+
+# All 1,200 frames · 1080 × 1920
+bash render/render.sh
+```
+
+GitHub Actions builds the first clean preview and checks its frame count. Download the MP4 from the run's **Artifacts**. В GitHub Actions собирается только пятисекундная анимация без титров и звука. Полная версия собирается локально.
+
+### Titles and sound / Титры и звук
+
+For the optional final pass install Python 3, Pillow and NumPy. Supply your own local assets directory outside the checkout with fonts/Unbounded-800.ttf, fonts/JetBrainsMono.ttf, bgm/02_*.mp3 (20 s, 96 BPM) and sfx subdirectories matching render/mix.py. The project does not distribute these files. Only use assets you have rights to use.
+
+После полной сборки укажи путь к локальной папке assets из своего комплекта монтажа. Для титров нужны шрифты Unbounded и JetBrains Mono. Музыка и эффекты остаются вне репозитория.
+
+```bash
+bash render/finish.sh /path/to/assets NextGen-Cats.mp4
+```

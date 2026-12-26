@@ -1,0 +1,7 @@
+/*.mp4
+/*.wav
+/voxel
+*.skill
+/frames/
+__pycache__/
+.env
