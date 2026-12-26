@@ -4,6 +4,9 @@ on:
     paths:
       - 'render/voxel.cpp'
       - 'render/render.sh'
+      - 'render/foley.py'
+      - 'render/preview.sh'
+      - 'render/verify_audio.py'
       - '.github/workflows/render.yml'
   workflow_dispatch:
 permissions:
@@ -21,11 +24,11 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Render 5 seconds at 60 fps and verify frame count
-        run: bash render/render.sh 540 300 nextgen-preview.mp4
+      - name: Render 5 seconds and validate frames and sound
+        run: bash render/preview.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: NextGen-clean-preview
+          name: NextGen-preview-with-sound
           path: nextgen-preview.mp4
           if-no-files-found: error
           retention-days: 5

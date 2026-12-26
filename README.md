@@ -53,14 +53,14 @@ A small 3D comedy about the difference between `while True` and `for i in range(
 Use a fresh checkout on Linux with Bash, g++ (C++17, OpenMP), FFmpeg with libx264 and ffprobe. Run from the repository root. Generated files with the same names are overwritten.
 
 ```bash
-# 5 seconds · 540 × 960 · no titles or audio
-bash render/render.sh 540 300 nextgen-preview.mp4
+# 5 seconds · 540 × 960 · generated sound effects · Python 3
+bash render/preview.sh
 
 # All 1,200 frames · 1080 × 1920
 bash render/render.sh
 ```
 
-GitHub Actions builds the first clean preview and checks its frame count. Download the MP4 from the run's **Artifacts**. В GitHub Actions собирается только пятисекундная анимация без титров и звука. Полная версия собирается локально.
+GitHub Actions checks all 300 frames, both stream durations and the decoded sound level every second. Download the MP4 from the run’s **Artifacts**. В GitHub Actions собирается пятисекундный фрагмент с клавиатурой и мяуканьем. Полная версия с титрами, музыкой и личной озвучкой собирается локально. Аудиоматериалы автора остаются за пределами репозитория.
 
 ### Titles and sound / Титры и звук
 
